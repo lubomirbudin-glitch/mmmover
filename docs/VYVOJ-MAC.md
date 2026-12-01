@@ -182,6 +182,14 @@ Formát záznamu: `datum — co se změnilo (commit / verze)`.
       ji smaže; kontrola odpojení těsně před startem; ostrý offload se složkou → řádky v reportu;
     - úkol 25: ikona v Docku, ⌘⇥ a Finderu; 11 LUTů v *Proxy › LUT*.
 
+## 2026-12-01 — CI: ffmpeg/ffprobe 9.1 pro Apple Silicon
+
+- osxexperts.net smazal statický ffmpeg/ffprobe 8.1 pro arm64 (`ffmpeg81arm.zip` vrací 404), build pro Apple Silicon
+  proto spadl hned při stahování. Workflow teď bere `ffmpeg91arm.zip` / `ffprobe91arm.zip` (9.1) s novými SHA-256
+  a delšími opakováními (server občas odpoví 429); kontrola arm64, enkodérů a filtrů zůstává. Intel zůstává na 8.1
+  z evermeet.cx, takže se verze ffmpeg mezi Apple Silicon a Intelem liší. Čeká ruční test: proxy z Apple Silicon buildu
+  (H.264/HEVC VideoToolbox, ProRes, burn-in, LUT) vypadají stejně jako s 8.1.
+
 ## Plán 11 (Mac) — Offload Proof
 
 - **M0 — CI (2026-11-20):** workflow „Mac Apple Silicon“ má vstupy `tests` (výraz pro `swift test --filter`, prázdný = celá sada), `app` (false = jen Build a Test, bez ffmpeg, braw-decode, aplikace, zipu a publikace) a `intel` (druhý job `build-intel` na `macos-15-intel` s ffmpeg/ffprobe 8.1 x86_64 z evermeet.cx pinnutým SHA-256, zip `mmMover-Mac-Intel-<verze>.zip`); proč: Mac kód se tu nedá přeložit ani otestovat, takže další úkoly plánu 11 ho zkouší na větvi `offload-proof` přes `-f tests=… -f app=false` a Intel build jde z CI i bez MacBooku. Push do `main` se nemění (celá sada + aplikace).
