@@ -71,8 +71,8 @@ jobs:
         run: |
           mkdir -p Tools/bin "$RUNNER_TEMP/ff"
           cd "$RUNNER_TEMP/ff"
-          curl -fsSL --retry 5 --retry-delay 10 -o ffmpeg.zip https://www.osxexperts.net/ffmpeg91arm.zip
-          curl -fsSL --retry 5 --retry-delay 10 -o ffprobe.zip https://www.osxexperts.net/ffprobe91arm.zip
+          curl -fsSL --retry 5 --retry-delay 15 --retry-all-errors -o ffmpeg.zip https://www.osxexperts.net/ffmpeg91arm.zip
+          curl -fsSL --retry 5 --retry-delay 15 --retry-all-errors -o ffprobe.zip https://www.osxexperts.net/ffprobe91arm.zip
           shasum -a 256 -c <<'SUMS'
           2d645bb619ba294ae7a4f7a01aa251d549610bfdcd82c7ec03fc963afcb59d5a  ffmpeg.zip
           32e8c86f5373dacdfddb30724342b11ef07dfdbfaa2f8062912e8d719f979c7e  ffprobe.zip
